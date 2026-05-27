@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maiwenn • Mon Amour 💖</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap');
+    
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background: linear-gradient(135deg, #1a0f1f 0%, #2d1b2e 40%, #3f2235 70%, #1a0f1f 100%);
+    }
+    h1, h2 { font-family: 'Playfair Display', serif; }
+    
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.65)), 
+                  url('./IMG_0084.png') center/cover no-repeat;
+      min-height: 100vh;
+    }
+    
+    .floating-heart {
+      position: absolute;
+      font-size: 1.6rem;
+      animation: float 10s infinite linear;
+      opacity: 0.8;
+    }
+    
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); }
+      100% { transform: translateY(-100vh) rotate(360deg); }
+    }
+    .glass { 
+      backdrop-filter: blur(16px); 
+      background: rgba(255,255,255,0.05);
+    }
+  </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 glass border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="text-2xl font-bold text-pink-400"> 🫀 Maiwenn 🫀</div>
+      <div class="flex gap-5 md:gap-8 text-sm font-medium">
+        <a href="#home" class="hover:text-pink-400 transition">Accueil</a>
+        <a href="#lettre" class="hover:text-pink-400 transition">Lettre</a>
+        <a href="#souvenirs" class="hover:text-pink-400 transition">Souvenirs</a>
+        <a href="#timeline" class="hover:text-pink-400 transition">Notre histoire</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero avec la nouvelle photo -->
+  <section id="home" class="hero flex items-center justify-center relative">
+    <div class="text-center z-10 px-6 max-w-lg mx-auto">
+      <p class="text-pink-300 tracking-widest text-sm md:text-base mb-3">Mon amour éternel</p>
+      <h1 class="text-6xl md:text-7xl font-bold mb-4 leading-tight">Maiwenn</h1>
+      <p class="text-2xl md:text-3xl mb-10 text-pink-100">Tu es mon plus beau chapitre</p>
+      
+      <button onclick="document.getElementById('lettre').scrollIntoView({behavior: 'smooth'})" 
+              class="bg-gradient-to-r from-pink-400 to-purple-500 text-white px-10 py-4 rounded-full font-medium hover:scale-105 active:scale-95 transition flex items-center gap-3 mx-auto text-lg shadow-xl">
+        Lire ma lettre <i class="fas fa-arrow-down"></i>
+      </button>
+    </div>
+
+    <div id="hearts" class="absolute inset-0 pointer-events-none"></div>
+  </section>
+
+  <!-- Lettre d'amour -->
+  <section id="lettre" class="py-20 md:py-24 bg-gradient-to-b from-[#2d1b2e] via-[#3a2538] to-[#1a0f1f]">
+    <div class="max-w-3xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 md:mb-16 text-pink-400">Ma lettre pour toi</h2>
+      
+      <div class="glass border border-pink-500/20 p-8 md:p-16 rounded-3xl leading-relaxed text-[17px]">
+        <p class="mb-8">Maiwenn,</p>
+        <p class="mb-6">Depuis le premier jour où mes yeux se sont posés sur toi, mon cœur n’a plus jamais été le même. Tu as apporté de la lumière dans ma vie d’une façon que je n’aurais jamais pu imaginer.</p>
+        <p class="mb-6">J’aime tout chez toi : ton sourire qui fait disparaître tous mes soucis en une seconde, ton rire qui résonne comme ma mélodie préférée, la douceur de ta voix, et cette façon unique que tu as de me regarder qui me fait me sentir le plus chanceux du monde.</p>
+        <p class="mb-6">Avec toi, les jours sont plus beaux, les moments simples deviennent magiques, et l’avenir me fait enfin rêver. Tu es ma paix, ma joie, mon évidence.</p>
+        <p class="mb-10">Je ne sais pas ce que l’avenir nous réserve, mais je sais une chose : je veux le vivre à tes côtés, main dans la main, pour tous les jours qu’il nous reste à vivre. Merci d’être toi. Merci d’être mon amour.</p>
+        <div class="text-right">
+          <p class="italic text-pink-300">Je t’aime profondément, aujourd’hui, demain et pour toujours ❤️</p>
+          <p class="text-pink-400 mt-2">Loan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section id="souvenirs" class="py-20 md:py-24 bg-gradient-to-b from-[#1a0f1f] via-[#3a2538] to-[#2d1b2e]">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-12 text-pink-400">Nos plus beaux souvenirs</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery"></div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section id="timeline" class="py-20 md:py-24 bg-gradient-to-b from-[#2d1b2e] via-[#3a2538] to-[#1a0f1f]">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 text-pink-400">Notre Histoire</h2>
+      <div class="space-y-12">
+        <div class="flex gap-8 items-start">
+          <div class="w-32 text-right shrink-0">
+            <span class="block text-pink-400 font-medium">03 Novembre 2025</span>
+          </div>
+          <div class="flex-1 border-l-2 border-pink-500 pl-8">
+            <p class="font-medium text-lg">Le jour où mon cœur a choisi le tien</p>
+            <p class="text-pink-200">Le plus beau jour de ma vie ❤️</p>
+          </div>
+        </div>
+
+        <div class="flex gap-8 items-start">
+          <div class="w-32 text-right shrink-0">
+            <span class="block text-pink-400 font-medium">20 Novembre 2025</span>
+          </div>
+          <div class="flex-1 border-l-2 border-pink-500 pl-8">
+            <p class="font-medium text-lg">Le jour où on s'est vu pour la première fois</p>
+            <p class="text-pink-200">Le début de notre histoire...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lecteur de musique -->
+  <div class="fixed bottom-4 right-4 md:bottom-8 md:right-8 glass border border-pink-500/30 rounded-2xl p-4 shadow-2xl z-50 max-w-[260px]">
+    <div class="flex items-center gap-3">
+      <i class="fas fa-music text-pink-400"></i>
+      <div class="flex-1">
+        <p class="text-xs text-pink-200">Notre chanson</p>
+        <audio id="music" controls class="w-full mt-1">
+          <source src="file:///C:/Users/halve/Downloads/oki/Niro_-_Mon_amour_ma_musique_Paroles.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-16 text-center bg-gradient-to-t from-[#1a0f1f] to-transparent">
+    <p class="text-3xl mb-3">Je t’aime Maiwenn</p>
+    <p class="text-pink-200">Pour toujours 💖</p>
+  </footer>
+
+  <script>
+    // Cœurs flottants
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.textContent = ['💖','❤️','💕'][Math.floor(Math.random()*3)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 7 + 9) + 's';
+      document.getElementById('hearts').appendChild(heart);
+      setTimeout(() => heart.remove(), 18000);
+    }
+    setInterval(createHeart, 450);
+    for(let i = 0; i < 6; i++) createHeart();
+
+    // Photos
+    const images = [
+      "./IMG_0054.jpg",
+      "./IMG_0033.jpg",
+      "./IMG_0032.jpg",
+      "./IMG_0030.jpg",
+      "./IMG_0031.jpg",
+      "./IMG_0086.jpg"
+      
+    ];
+    
+    const gallery = document.getElementById('gallery');
+    images.forEach((src) => {
+      const div = document.createElement('div');
+      div.className = "group relative overflow-hidden rounded-3xl aspect-[4/5] cursor-pointer shadow-2xl";
+      div.innerHTML = `
+        <img src="${src}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-6">
+          <p class="text-white text-lg font-medium">L+M 💕</p>
+        </div>
+      `;
+      gallery.appendChild(div);
+    });
+  </script>
+</body>
+</html>
